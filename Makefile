@@ -101,6 +101,7 @@ build-html:
 	  "COPYING" \
 	  $(MD_FILES) \
 	  $(RST_FILES) \
+	  *".zone" \
 	  *".html" \
 	  *".tags" \
 	  "$(BUILD_DIR)"; \
@@ -265,7 +266,8 @@ build-gh-pages:
 	git \
 	  add \
 	    "COPYING" \
-	    *".html"; \
+	    *".html" \
+	    *".zone"; \
 	git \
  	  commit \
 	    -a \
