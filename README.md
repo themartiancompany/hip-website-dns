@@ -32,7 +32,7 @@ This repository contains
 website DNS data.
 
 - [`humaninstrumentalityproject.org.zone`](
-     logos.md)
+     humaninstrumentalityproject.org.zone)
 
 ### License
 
@@ -41,3 +41,6 @@ by Pellegrino Prevete and released under the
 terms of the
 [GNU Affero General Public License version 3](
   COPYING).
+
+[Authors](
+  AUTHORS.rst)
