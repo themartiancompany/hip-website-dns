@@ -26,17 +26,18 @@
 
 SHELL ?= bash
 _VERSION ?= 0.0.0
-_PROJECT=dns
+_PROJECT=hip
 _GHPAGES_CUSTOM_DOMAIN ?= true
 _DOMAIN_ROOT ?= humaninstrumentalityproject.org
 _DOMAIN ?= $(_DOMAIN_ROOT)
+_DATA_TYPE ?= dns
 _DATA_DOMAIN ?= ur.data.$(_DOMAIN_ROOT)
 _GITHUB_NS ?= themartiancompany
 _GHPAGES_PREFIX ?= $(_GITHUB_NS)
 _GITHUB_PROJECT_NAME=$(_GHPAGES_PREFIX).github.io
-_GHPAGES_HTTP_URL ?= https://$(_GHPAGES_PREFIX).github.io/$(_PROJECT)-website
+_GHPAGES_HTTP_URL ?= https://$(_GHPAGES_PREFIX).github.io/$(_PROJECT)-website-$(_DATA_TYPE)
 _GHPAGES_DATA_HTTP_URL ?= https://$(_GHPAGES_PREFIX).github.io/$(_PROJECT)-data
-_HTTP_URL ?= https://$(_DOMAIN)
+_HTTP_URL ?= https://$(_DATA_TYPE).$(_DOMAIN)
 _DATA_HTTP_URL ?= https://$(_DATA_DOMAIN)
 HTML_GENERATOR ?= pandoc
 PREFIX ?= /usr/local
@@ -231,7 +232,7 @@ build-gh-pages:
 
 	git \
 	  clone \
-	    "https://github.com/$(_GITHUB_NS)/$(_PROJECT)-website" \
+	    "https://github.com/$(_GITHUB_NS)/$(_PROJECT)-website-$(_DATA_TYPE)" \
 	    --branch \
 	      "gh-pages" \
 	    "$(BUILD_DIR)" || \
@@ -248,7 +249,7 @@ build-gh-pages:
 	  remote \
 	    add \
 	      "origin-$(_GITHUB_NS)" \
-	      "https://github.com/$(_GITHUB_NS)/$(_PROJECT)-website" || \
+	      "https://github.com/$(_GITHUB_NS)/$(_PROJECT)-website-$(_DATA_TYPE)" || \
 	true; \
 	git \
 	  -C \
