@@ -100,7 +100,6 @@ build-html:
 	  "COPYING" \
 	  $(MD_FILES) \
 	  $(RST_FILES) \
-	  *".jpg" \
 	  *".html" \
 	  *".tags" \
 	  "$(BUILD_DIR)"; \
@@ -265,7 +264,6 @@ build-gh-pages:
 	git \
 	  add \
 	    "COPYING" \
-	    *".jpg" \
 	    *".html"; \
 	git \
  	  commit \
