@@ -350,45 +350,42 @@ build-sitemap:
 	echo \
 	  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' >> \
 	  "sitemap.xml"; \
-	ls \
-	  -lsh; \
-	for *".html"; do \
-          find \
-	    "$${PWD}" \
-	    -type \
-	      "f" \
-	    -name \
-	      "*.html" | \
-	    while \
-	      read \
+        find \
+	  "$${PWD}" \
+	  -type \
+	    "f" \
+	  -name \
+	    "*.html" | \
+	  while \
+	    read \
+	      -r \
+	      "_file"; do \
+            _rel_path="$( \
+	      basename \
+	        "$${_file}")"; \
+            _rel_path="$${_rel_path%/index.html}"; \
+            if [[ -z "$${_rel_path}" ]]; then \
+	      _rel_path="/"; \
+	    fi; \
+    	    _lastmod="$$( \
+	      date \
 	        -r \
-	        "_file"; do \
-              _rel_path="$( \
-	        basename \
-	          "$${_file}")"; \
-              _rel_path="$${_rel_path%/index.html}"; \
-              if [[ -z "$${_rel_path}" ]]; then \
-	        _rel_path="/"; \
-	      fi; \
-    	      _lastmod="$$( \
-	        date \
-	          -r \
-	          "$${_file}" \
-	          +"%Y-%m-%d")"; \
-    	      echo \
-	        "  <url>" >> \
-	        "sitemap.xml"; \
-    	      echo \
-	        "    <loc>$(_HTTP_URL)$${_rel_path}</loc>" >> \
-	        "sitemap.xml"; \
-    	      echo \
-	        "    <lastmod>$${_lastmod}</lastmod>" >> \
-	        "sitemap.xml"; \
-    	      echo \
-	        "  </url>" >> \
-		"sitemap.xml"; \
-	    done; \
-	done; \
+	        "$${_file}" \
+	        +"%Y-%m-%d")"; \
+    	    echo \
+	      "  <url>" >> \
+	      "sitemap.xml"; \
+    	    echo \
+	      "    <loc>$(_HTTP_URL)$${_rel_path}</loc>" >> \
+	      "sitemap.xml"; \
+    	    echo \
+	      "    <lastmod>$${_lastmod}</lastmod>" >> \
+	      "sitemap.xml"; \
+    	    echo \
+	      "  </url>" >> \
+	      "sitemap.xml"; \
+	  done || \
+	  true; \
 	echo \
 	  '</urlset>' >> \
 	  "sitemap.xml"; \
