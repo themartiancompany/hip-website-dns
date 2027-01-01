@@ -287,6 +287,9 @@ build-html-rst-pandoc:
 	      "style.html" \
 	    -o \
 	      "$${PWD}/$${_file%.rst}.html"; \
+	rm \
+	  -v \
+	  "$${PWD}/$${_file%.rst}.temp.html"; \
 	done
 
 build-gh-pages:
