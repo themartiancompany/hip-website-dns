@@ -107,9 +107,9 @@ build-html:
 	for _file \
 	  in *".zone"; do \
 	  _msg=( \
-	    "Processing '$${_file}'."
+	    "Processing '$${_file}'." \
 	  ); \
-	  _echo \
+	  echo \
 	    "$${_msg[*]}"; \
 	  _zone="$$( \
 	    cat \
@@ -119,11 +119,10 @@ build-html:
 	    "zone.start.rst" \
 	    "$(BUILD_DIR)/$${_zone_file_name}.rst"; \
           IFS=$$'\n' \
-	    read \
-	      -rd \
-	      '' \
-	      -a \
-	       "_zone_array" <<<"$${_zone}"; \
+	    readarray \
+	      -t \
+	       "_zone_array" <<< \
+	       "$${_zone}"; \
 	  for _line in "$${_zone_array[@]}"; do \
 	    echo \
 	      "  ${_line}" >> \
