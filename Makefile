@@ -165,6 +165,7 @@ build-html:
 	  "$(BUILD_DIR)/"*".tags.html" \
 	  "$(BUILD_DIR)/"*".tags" \
 	  "$(BUILD_DIR)/dark-mode.html" \
+	  "$(BUILD_DIR)/style.html" \
 	  "$(BUILD_DIR)/"*.md;
 	  # "$(BUILD_DIR)/"*.rst;
 
@@ -222,6 +223,8 @@ build-html-md-pandoc:
 	    -H \
 	      "dark-mode.html" \
 	    -H \
+	      "style.html" \
+	    -H \
 	      "favicon.html" \
 	    -V \
 	      title:"" \
@@ -252,6 +255,8 @@ build-html-rst-pandoc:
 	      "dark-mode.html" \
 	    -H \
 	      "favicon.html" \
+	    -H \
+	      "style.html" \
 	    -o \
 	      "$${PWD}/$${_file%.rst}.html"; \
 	done; \
@@ -275,6 +280,8 @@ build-html-rst-pandoc:
 	      "dark-mode.html" \
 	    -H \
 	      "favicon.html" \
+	    -H \
+	      "style.html" \
 	    -o \
 	      "$${PWD}/$${_file%.rst}.html"; \
 	done
