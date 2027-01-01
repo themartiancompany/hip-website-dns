@@ -110,7 +110,7 @@ build-html:
 	  in *".zone"; do \
 	  _zone="$$( \
 	    cat \
-	      "$${_file}"); \
+	      "$${_file}")"; \
 	  _zone_file_name="$${_file%.*}"; \
 	  sed \
 	    "s|%_zone_file_content%|$${_zone}|" \
