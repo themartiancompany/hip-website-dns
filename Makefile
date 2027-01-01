@@ -239,6 +239,9 @@ build-html-rst-pandoc:
 	  ); \
 	  echo \
 	    "$${_msg[*]}"; \
+	  rst2html \
+	    "$${PWD}/$${_file}" \
+	    "$${PWD}/$${_file%.rst}.html"; \
 	  pandoc \
 	    --verbose \
 	    -s \
