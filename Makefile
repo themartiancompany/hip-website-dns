@@ -115,6 +115,9 @@ build-html:
 	    "zone.rst" > \
 	    "$(BUILD_DIR)/$${_zone_file_name}.rst"; \
 	done; \
+	rm \
+	  -v \
+	  "$(BUILD_DIR)/zone.rst"; \
 	for _file \
 	  in "favicon.html" \
 	     *"tags.html" \
