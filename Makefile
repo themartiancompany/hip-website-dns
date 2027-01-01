@@ -279,6 +279,8 @@ build-html-rst-pandoc:
 	    -H \
 	      "favicon.html" \
 	    -H \
+	      "dark-mode.html" \
+	    -H \
 	      "style.html" \
 	    -o \
 	      "$${PWD}/$${_file%.rst}.html"; \
