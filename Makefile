@@ -270,10 +270,13 @@ build-html-rst-pandoc:
 	      "$${_file}")"; \
 	  echo \
 	    "$${_msg[*]}"; \
+	  rst2html \
+	    "$${PWD}/$${_file}" \
+	    "$${PWD}/$${_file%.rst}.temp.html"; \
 	  pandoc \
 	    --verbose \
 	    -s \
-	      "$${PWD}/$${_file}" \
+	      "$${PWD}/$${_file%.rst}.temp.html" \
 	    -H \
 	      "$${PWD}/$${_file%.rst}.tags.html" \
 	    -H \
