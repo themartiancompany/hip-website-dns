@@ -254,7 +254,8 @@ build-html-rst-pandoc:
 	      "favicon.html" \
 	    -o \
 	      "$${PWD}/$${_file%.rst}.html"; \
-	done
+	done; \
+	ls -lsh; \
 	for _file in "$${PWD}/"*".zone.rst"; do \
 	  _msg=( \
 	    "Processing $${_file}" \
