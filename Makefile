@@ -256,7 +256,7 @@ build-html-rst-pandoc:
 	      "$${PWD}/$${_file%.rst}.html"; \
 	done; \
 	ls -lsh; \
-	for _file in "$${PWD}/"*".zone.rst"; do \
+	for _file in "$$(ls *".zone.rst")"; do \
 	  _msg=( \
 	    "Processing $${_file}" \
 	  ); \
