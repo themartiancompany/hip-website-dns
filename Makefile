@@ -429,6 +429,7 @@ _PHONY_TARGETS=\
   build-html-md-pandoc \
   build-html-rst-docutils \
   build-html-rst-pandoc \
+  build-sitemap \
   install \
   install-doc \
   install-man \
