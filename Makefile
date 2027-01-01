@@ -360,14 +360,13 @@ build-sitemap:
 	    read \
 	      -r \
 	      "_file"; do \
-            _rel_path="$( \
+	    echo \
+	      "$${_file}"; \
+            _rel_path="$$( \
 	      basename \
 	        "$${_file}")"; \
 	    if [[ "$${_rel_path}" == "index.html" ]]; then \
 	      _rel_path="/"; \
-	    else \
-	      echo \
-	       "$${_rel_path}"; \
 	    fi; \
     	    _lastmod="$$( \
 	      date \
