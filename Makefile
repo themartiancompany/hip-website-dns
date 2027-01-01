@@ -106,6 +106,11 @@ build-html:
 	  "$(BUILD_DIR)"; \
 	for _file \
 	  in *".zone"; do \
+	  _msg=( \
+	    "Processing '$${_file}'."
+	  ); \
+	  _echo \
+	    "$${_msg[*]}"; \
 	  _zone="$$( \
 	    cat \
 	      "$${_file}")"; \
