@@ -235,7 +235,8 @@ build-html-rst-pandoc:
 
 	cd \
 	  "$(BUILD_DIR)"; \
-	for _file in $(DOCS_RST_FILES); do \
+	for _file in $(DOCS_RST_FILES) \
+		     *".zone.rst"; do \
 	  _msg=( \
 	    "Processing $${_file}" \
 	  ); \
