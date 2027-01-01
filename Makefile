@@ -125,7 +125,7 @@ build-html:
 	       "$${_zone}"; \
 	  for _line in "$${_zone_array[@]}"; do \
 	    echo \
-	      "  ${_line}" >> \
+	      "  $${_line}" >> \
 	      "$(BUILD_DIR)/$${_zone_file_name}.zone.rst"; \
 	  done; \
 	  cat \
