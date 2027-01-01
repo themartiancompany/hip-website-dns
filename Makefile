@@ -366,7 +366,7 @@ build-sitemap:
 	      basename \
 	        "$${_file}")"; \
 	    if [[ "$${_rel_path}" == "index.html" ]]; then \
-	      _rel_path="/"; \
+	      _rel_path=""; \
 	    fi; \
     	    _lastmod="$$( \
 	      date \
@@ -377,7 +377,7 @@ build-sitemap:
 	      "  <url>" >> \
 	      "sitemap.xml"; \
     	    echo \
-	      "    <loc>$(_HTTP_URL)$${_rel_path}</loc>" >> \
+	      "    <loc>$(_HTTP_URL)/$${_rel_path}</loc>" >> \
 	      "sitemap.xml"; \
     	    echo \
 	      "    <lastmod>$${_lastmod}</lastmod>" >> \
