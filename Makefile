@@ -106,6 +106,17 @@ build-html:
 	  *".tags" \
 	  "$(BUILD_DIR)"; \
 	for _file \
+	  in *".zone"; do \
+	  _zone="$$( \
+	    cat \
+	      "$${_file}"); \
+	  _zone_file_name="$${_file%.*}"; \
+	  sed \
+	    "s|%_zone_file_content%|$${_zone}|" \
+	    "zone.rst" \
+	    "$(BUILD_DIR)/$${_zone_file_name}.rst"; \
+	done; \
+	for _file \
 	  in "favicon.html" \
 	     *"tags.html" \
 	     *".rst" \
