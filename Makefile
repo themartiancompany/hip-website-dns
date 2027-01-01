@@ -119,14 +119,14 @@ build-html:
 	      '' \
 	      -a \
 	       "_zone_array" <<<"$${_zone}"; \
-	  for _line in "$${_zone_array[@]}"; \
+	  for _line in "$${_zone_array[@]}"; do \
 	    echo \
 	      "  ${_line}" >> \
-	      "$(BUILD_DIR)/$${_zone_file_name}.rst"
+	      "$(BUILD_DIR)/$${_zone_file_name}.rst"; \
 	  done; \
 	  cat \
 	    "zone.end.rst" >> \
-	    "$(BUILD_DIR)/$${_zone_file_name}.rst"
+	    "$(BUILD_DIR)/$${_zone_file_name}.rst"; \
 	done; \
 	for _file \
 	  in "favicon.html" \
