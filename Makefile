@@ -256,6 +256,25 @@ build-html-rst-pandoc:
 	    -o \
 	      "$${PWD}/$${_file%.rst}.html"; \
 	done
+	for _file in *".zone.rst"; do \
+	  _msg=( \
+	    "Processing $${_file}" \
+	  ); \
+	  echo \
+	    "$${_msg[*]}"; \
+	  pandoc \
+	    --verbose \
+	    -s \
+	      "$${PWD}/$${_file}" \
+	    -H \
+	      "$${PWD}/$${_file%.rst}.tags.html" \
+	    -H \
+	      "dark-mode.html" \
+	    -H \
+	      "favicon.html" \
+	    -o \
+	      "$${PWD}/$${_file%.rst}.html"; \
+	done
 
 build-gh-pages:
 
