@@ -161,7 +161,6 @@ build-html:
 	  -vf \
 	  "$(BUILD_DIR)/favicon.html" \
 	  "$(BUILD_DIR)/google-site-verification.html" \
-	  "$(BUILD_DIR)/style.html" \
 	  "$(BUILD_DIR)/"*".tags.html" \
 	  "$(BUILD_DIR)/"*".tags" \
 	  "$(BUILD_DIR)/dark-mode.html" \
@@ -223,8 +222,6 @@ build-html-md-pandoc:
 	      "dark-mode.html" \
 	    -H \
 	      "favicon.html" \
-	    -H \
-	      "style.html" \
 	    -V \
 	      title:"" \
 	    -o \
@@ -242,9 +239,6 @@ build-html-rst-pandoc:
 	  ); \
 	  echo \
 	    "$${_msg[*]}"; \
-	  rst2html \
-	    "$${PWD}/$${_file}" \
-	    "$${PWD}/$${_file%.rst}.html"; \
 	  pandoc \
 	    --verbose \
 	    -s \
@@ -255,8 +249,6 @@ build-html-rst-pandoc:
 	      "dark-mode.html" \
 	    -H \
 	      "favicon.html" \
-	    -H \
-	      "style.html" \
 	    -o \
 	      "$${PWD}/$${_file%.rst}.html"; \
 	done
