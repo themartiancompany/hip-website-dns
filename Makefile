@@ -144,7 +144,8 @@ build-html:
 	done; \
 	rm \
 	  -v \
-	  "$(BUILD_DIR)/zone.rst"; \
+	  "$(BUILD_DIR)/zone.start.rst" \
+	  "$(BUILD_DIR)/zone.end.rst"; \
 	make \
 	  build-html-md-$(HTML_GENERATOR); \
 	make \
