@@ -340,6 +340,8 @@ build-gh-pages:
 
 build-sitemap:
 
+	echo \
+	  "Building 'sitemap.xml'."; \
 	cd \
 	  "$(BUILD_DIR)"; \
 	echo \
@@ -348,6 +350,8 @@ build-sitemap:
 	echo \
 	  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' >> \
 	  "sitemap.xml"; \
+	ls \
+	  -lsh; \
 	for *".html"; do \
           find \
 	    "$${PWD}" \
