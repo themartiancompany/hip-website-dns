@@ -165,8 +165,8 @@ build-html:
 	  "$(BUILD_DIR)/"*".tags.html" \
 	  "$(BUILD_DIR)/"*".tags" \
 	  "$(BUILD_DIR)/dark-mode.html" \
-	  "$(BUILD_DIR)/"*.md \
-	  "$(BUILD_DIR)/"*.rst;
+	  "$(BUILD_DIR)/"*.md;
+	  # "$(BUILD_DIR)/"*.rst;
 
 build-html-md-docutils:
 
