@@ -268,15 +268,15 @@ build-html-rst-pandoc:
 	  pandoc \
 	    --verbose \
 	    -s \
-	      "$${PWD}/$${_file_name}" \
+	      "$${PWD}/$${_file}" \
 	    -H \
-	      "$${PWD}/$${_file_name%.rst}.tags.html" \
+	      "$${PWD}/$${_file%.rst}.tags.html" \
 	    -H \
 	      "dark-mode.html" \
 	    -H \
 	      "favicon.html" \
 	    -o \
-	      "$${PWD}/$${_file_name%.rst}.html"; \
+	      "$${PWD}/$${_file%.rst}.html"; \
 	done
 
 build-gh-pages:
