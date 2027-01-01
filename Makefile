@@ -365,6 +365,9 @@ build-sitemap:
 	        "$${_file}")"; \
 	    if [[ "$${_rel_path}" == "index.html" ]]; then
 	      _rel_path="/"; \
+	    else \
+	      echo \
+	       "$${_rel_path}"; \
 	    fi; \
     	    _lastmod="$$( \
 	      date \
