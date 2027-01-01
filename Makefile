@@ -233,8 +233,7 @@ build-html-rst-pandoc:
 
 	cd \
 	  "$(BUILD_DIR)"; \
-	for _file in $(DOCS_RST_FILES) \
-		     *".zone.rst"; do \
+	for _file in $(DOCS_RST_FILES); do \
 	  _msg=( \
 	    "Processing $${_file}" \
 	  ); \
@@ -256,24 +255,27 @@ build-html-rst-pandoc:
 	    -o \
 	      "$${PWD}/$${_file%.rst}.html"; \
 	done
-	for _file in *".zone.rst"; do \
+	for _file in "$${PWD}/"*".zone.rst"; do \
 	  _msg=( \
 	    "Processing $${_file}" \
 	  ); \
+	  _file_name="$( \
+	    basename \
+	      "$${_file}")"; \
 	  echo \
 	    "$${_msg[*]}"; \
 	  pandoc \
 	    --verbose \
 	    -s \
-	      "$${PWD}/$${_file}" \
+	      "$${PWD}/$${_file_name}" \
 	    -H \
-	      "$${PWD}/$${_file%.rst}.tags.html" \
+	      "$${PWD}/$${_file_name%.rst}.tags.html" \
 	    -H \
 	      "dark-mode.html" \
 	    -H \
 	      "favicon.html" \
 	    -o \
-	      "$${PWD}/$${_file%.rst}.html"; \
+	      "$${PWD}/$${_file_name%.rst}.html"; \
 	done
 
 build-gh-pages:
