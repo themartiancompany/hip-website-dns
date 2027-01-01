@@ -173,7 +173,7 @@ build-html-md-docutils:
 
 	cd \
 	  "$(BUILD_DIR)"; \
-	for _file in $(DOCS_MD_FILES); do \
+	for _file in $(MD_FILES); do \
 	  _msg=( \
 	    "Processing $${_file}" \
 	  ); \
@@ -236,7 +236,7 @@ build-html-rst-pandoc:
 
 	cd \
 	  "$(BUILD_DIR)"; \
-	for _file in $(DOCS_RST_FILES); do \
+	for _file in $(RST_FILES); do \
 	  _msg=( \
 	    "Processing $${_file}" \
 	  ); \
