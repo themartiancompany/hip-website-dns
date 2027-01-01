@@ -113,7 +113,7 @@ build-html:
 	      "$${_file}")"; \
 	  _zone_file_name="$${_file%.*}"; \
 	  sed \
-	    "s|%_zone_file_content%|$${_zone}|" \
+	    "s|%_zone_file_content%|$${_zone}|g" \
 	    "zone.rst" > \
 	    "$(BUILD_DIR)/$${_zone_file_name}.rst"; \
 	done; \
