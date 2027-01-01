@@ -366,11 +366,11 @@ build-sitemap:
               _rel_path="$(
 	        basename \
 	          "$${_file}")"; \
-              _rel_path="${_rel_path%/index.html}"; \
-              if [[ -z "${_rel_path}" ]]; then \
+              _rel_path="$${_rel_path%/index.html}"; \
+              if [[ -z "$${_rel_path}" ]]; then \
 	        _rel_path="/"; \
 	      fi; \
-    	      _lastmod="$( \
+    	      _lastmod="$$( \
 	        date \
 	          -r \
 	          "$${_file}" \
@@ -379,10 +379,10 @@ build-sitemap:
 	        "  <url>" >> \
 	        "sitemap.xml"; \
     	      echo \
-	        "    <loc>${_HTTP_URL}${_rel_path}</loc>" >> \
+	        "    <loc>$(_HTTP_URL)$${_rel_path}</loc>" >> \
 	        "sitemap.xml"; \
     	      echo \
-	        "    <lastmod>${_lastmod}</lastmod>" >> \
+	        "    <lastmod>$${_lastmod}</lastmod>" >> \
 	        "sitemap.xml"; \
     	      echo \
 	        "  </url>" >> \
