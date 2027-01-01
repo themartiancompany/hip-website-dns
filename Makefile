@@ -329,6 +329,7 @@ build-gh-pages:
 	  add \
 	    "COPYING" \
 	    *".html" \
+	    *".xml"; \
 	    *".zone"; \
 	git \
  	  commit \
