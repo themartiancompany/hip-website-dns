@@ -101,10 +101,11 @@ build-html:
 	  "COPYING" \
 	  $(MD_FILES) \
 	  $(RST_FILES) \
-	  *".zone" \
 	  *".html" \
 	  *".tags" \
 	  "$(BUILD_DIR)"; \
+	rm \
+	  "$(BUILD_DIR)/zone.rst"; \
 	for _file \
 	  in *".zone"; do \
 	  _zone="$$( \
@@ -113,7 +114,7 @@ build-html:
 	  _zone_file_name="$${_file%.*}"; \
 	  sed \
 	    "s|%_zone_file_content%|$${_zone}|" \
-	    "zone.rst.template" \
+	    "zone.rst" \
 	    "$(BUILD_DIR)/$${_zone_file_name}.rst"; \
 	done; \
 	for _file \
