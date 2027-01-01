@@ -117,7 +117,7 @@ build-html:
 	  _zone_file_name="$${_file%.*}"; \
 	  cp \
 	    "zone.start.rst" \
-	    "$(BUILD_DIR)/$${_zone_file_name}.rst"; \
+	    "$(BUILD_DIR)/$${_zone_file_name}.zone.rst"; \
           IFS=$$'\n' \
 	    readarray \
 	      -t \
@@ -126,11 +126,11 @@ build-html:
 	  for _line in "$${_zone_array[@]}"; do \
 	    echo \
 	      "  ${_line}" >> \
-	      "$(BUILD_DIR)/$${_zone_file_name}.rst"; \
+	      "$(BUILD_DIR)/$${_zone_file_name}.zone.rst"; \
 	  done; \
 	  cat \
 	    "zone.end.rst" >> \
-	    "$(BUILD_DIR)/$${_zone_file_name}.rst"; \
+	    "$(BUILD_DIR)/$${_zone_file_name}.zone.rst"; \
 	done; \
 	for _file \
 	  in "favicon.html" \
