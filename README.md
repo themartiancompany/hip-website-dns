@@ -33,6 +33,8 @@ website DNS data.
 
 - [`humaninstrumentalityproject.org.zone`](
      humaninstrumentalityproject.org.zone.html)
+  ([raw file](
+     humaninstrumentalityproject.org.zone)
 
 ### License
 
