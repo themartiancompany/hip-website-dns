@@ -270,17 +270,12 @@ build-html-rst-pandoc:
 	      "$${_file}")"; \
 	  echo \
 	    "$${_msg[*]}"; \
-	  rst2html \
-	    "$${PWD}/$${_file}" \
-	    "$${PWD}/$${_file%.rst}.temp.html"; \
 	  pandoc \
 	    --verbose \
 	    -s \
-	      "$${PWD}/$${_file%.rst}.temp.html" \
+	      "$${PWD}/$${_file}" \
 	    -H \
 	      "$${PWD}/$${_file%.rst}.tags.html" \
-	    -H \
-	      "dark-mode.html" \
 	    -H \
 	      "favicon.html" \
 	    -H \
@@ -288,7 +283,7 @@ build-html-rst-pandoc:
 	    -o \
 	      "$${PWD}/$${_file%.rst}.html"; \
 	rm \
-	  -v \
+	  -vf \
 	  "$${PWD}/$${_file%.rst}.temp.html"; \
 	done
 
