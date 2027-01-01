@@ -110,10 +110,23 @@ build-html:
 	    cat \
 	      "$${_file}")"; \
 	  _zone_file_name="$${_file%.*}"; \
-	  sed \
-	    "s|%_zone_file_content%|$${_zone}|g" \
-	    "zone.rst" > \
+	  cp \
+	    "zone.start.rst" \
 	    "$(BUILD_DIR)/$${_zone_file_name}.rst"; \
+          IFS=$$'\n' \
+	    read \
+	      -rd \
+	      '' \
+	      -a \
+	       "_zone_array" <<<"$${_zone}"; \
+	  for _line in "$${_zone_array[@]}"; \
+	    echo \
+	      "  ${_line}" >> \
+	      "$(BUILD_DIR)/$${_zone_file_name}.rst"
+	  done; \
+	  cat \
+	    "zone.end.rst" >> \
+	    "$(BUILD_DIR)/$${_zone_file_name}.rst"
 	done; \
 	for _file \
 	  in "favicon.html" \
