@@ -32,7 +32,7 @@ This repository contains
 website DNS data.
 
 - [`humaninstrumentalityproject.org.zone`](
-     humaninstrumentalityproject.org.zone)
+     humaninstrumentalityproject.org.zone.html)
 
 ### License
 
