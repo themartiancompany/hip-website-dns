@@ -378,11 +378,12 @@ build-sitemap:
 	        "sitemap.xml"; \
     	      echo \
 	        "    <lastmod>${_lastmod}</lastmod>" >> \
-	        "sitemap.xml"
+	        "sitemap.xml"; \
     	      echo \
-	        "  </url>" >> "$OUTPUT"
-	    done
-	done
+	        "  </url>" >> \
+		"sitemap.xml"; \
+	    done; \
+	done; \
 	echo \
 	  '</urlset>' >> \
 	  "sitemap.xml"; \
