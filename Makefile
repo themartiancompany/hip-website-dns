@@ -363,7 +363,7 @@ build-sitemap:
 	      read \
 	        -r \
 	        "_file"; do \
-              _rel_path="$(
+              _rel_path="$( \
 	        basename \
 	          "$${_file}")"; \
               _rel_path="$${_rel_path%/index.html}"; \
