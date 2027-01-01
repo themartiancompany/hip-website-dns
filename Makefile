@@ -321,6 +321,8 @@ build-gh-pages:
 	true; \
 	make \
 	  build-html; \
+	make \
+	  build-sitemap; \
 	cd \
 	  "$(BUILD_DIR)"; \
 	git \
@@ -334,6 +336,58 @@ build-gh-pages:
 	    -S \
 	    -m \
 	    "Build HTML pages."
+
+build-sitemap:
+
+	cd \
+	  "$(BUILD_DIR)"; \
+	echo \
+	  '<?xml version="1.0" encoding="UTF-8"?>' > \
+	  "sitemap.xml"; \
+	echo \
+	  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' >> \
+	  "sitemap.xml"; \
+	for *".html"; do \
+          find \
+	    "$${PWD}" \
+	    -type \
+	      "f" \
+	    -name \
+	      "*.html" | \
+	    while \
+	      read \
+	        -r \
+	        "_file"; do \
+              _rel_path="$(
+	        basename \
+	          "$${_file}")"; \
+              _rel_path="${_rel_path%/index.html}"; \
+              if [[ -z "${_rel_path}" ]]; then \
+	        _rel_path="/"; \
+	      fi; \
+    	      _lastmod="$( \
+	        date \
+	          -r \
+	          "$${_file}" \
+	          +"%Y-%m-%d")"; \
+    	      echo \
+	        "  <url>" >> \
+	        "sitemap.xml"; \
+    	      echo \
+	        "    <loc>${_HTTP_URL}${_rel_path}</loc>" >> \
+	        "sitemap.xml"; \
+    	      echo \
+	        "    <lastmod>${_lastmod}</lastmod>" >> \
+	        "sitemap.xml"
+    	      echo \
+	        "  </url>" >> "$OUTPUT"
+	    done
+	done
+	echo \
+	  '</urlset>' >> \
+	  "sitemap.xml"; \
+	echo \
+	  "Generated 'sitemap.xml' successfully."	
 
 install-source:
 
