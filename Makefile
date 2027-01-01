@@ -102,7 +102,8 @@ build-html:
 	  $(MD_FILES) \
 	  $(RST_FILES) \
 	  *".html" \
-	  *".tags" \
+	  *".html" \
+	  *".zone" \
 	  "$(BUILD_DIR)"; \
 	for _file \
 	  in *".zone"; do \
