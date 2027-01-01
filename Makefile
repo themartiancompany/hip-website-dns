@@ -363,7 +363,7 @@ build-sitemap:
             _rel_path="$( \
 	      basename \
 	        "$${_file}")"; \
-	    if [[ "$${_rel_path}" == "index.html" ]]; then
+	    if [[ "$${_rel_path}" == "index.html" ]]; then \
 	      _rel_path="/"; \
 	    else \
 	      echo \
